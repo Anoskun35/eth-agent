@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "eth-agent"
+version = "0.1.0"
+description = "AI-powered Ethereum toolkit — natural language interface for blockchain interactions"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Asbestos", email = "arjunpatel22000@gmail.com"}
+]
+keywords = ["ethereum", "web3", "ai", "agent", "defi", "blockchain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "web3>=6.0.0",
+    "eth-abi>=5.0.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+eth-agent = "eth_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eth_agent*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
